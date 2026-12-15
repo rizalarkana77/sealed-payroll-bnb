@@ -48,8 +48,16 @@ chain 97 succeeds, ~1.69M gas). Frontend: open `frontend/index.html`.
 - BSC testnet deployment: **live** at `0xcba7455ff2a8aaefbe8acd691808a3fbc364b4b9`
   (chain 97, deploy tx `0xe73265a031a9958b14151768ce46c2d3496d5edf68893b201739b50dd1621e4d`,
   block 148659283, employer `0x51aA7fB159723b12fE0159c7597f9228070e8A74`).
-  Live FHE demo transactions are still pending: the SDK encrypt run timed out
-  with no transaction sent (pool handle zero, paymentCount 0, verified by RPC).
+  Live FHE demo: **done** (16 Dec 2026, all receipts success, verified by RPC):
+  fund encrypted 10,000 `0x1d64b5ca4340841eae04f3033dffc05596140024323ac0c3df2ae941cc044c64`
+  (block 148706480); pay encrypted 3,000
+  `0x5761c377c19f21fab50c4abd8854dd196c37684c3f74a6dff8317511128fec10`
+  (block 148706520); over-budget encrypted 9,999
+  `0x3b46631a63cddd3eb0dea53358612eda6b0e9b899816776823e913e93aea37df`
+  (block 148706552, success without revert — the budget guard pays 0 on
+  ciphertext). State after: paymentCount 2, employeeCount 1, pool handle
+  `0x67e3494dfbd225b9748060a48c4da1112c5f3243caff00000000000000610500`.
+  Hashes also in `demo-txs.json`.
 - Amounts are testnet payroll credits, not custody of real cUSDT. Roadmap:
   settle balances through ERC-7984 cUSDCMock `confidentialTransfer`, batch
   payroll runs, employee self-service decryption in the frontend via the
