@@ -2,7 +2,7 @@
 pragma solidity ^0.8.24;
 
 import {FHE, ebool, euint64, externalEuint64} from "@fhevm/solidity/lib/FHE.sol";
-import {ZamaEthereumConfig} from "@fhevm/solidity/config/ZamaConfig.sol";
+import {ZamaBscConfig} from "@fhevm/solidity/config/ZamaConfig.sol";
 
 /// @title SealedPayroll — confidential payroll with an encrypted budget guard
 /// @notice Salaries, balances and the remaining pool are FHE ciphertexts.
@@ -11,7 +11,7 @@ import {ZamaEthereumConfig} from "@fhevm/solidity/config/ZamaConfig.sol";
 ///         revert can never leak that the salary exceeded the budget.
 ///         Addresses and timing stay public (as with all Zama tokens);
 ///         amounts do not. Testnet credits only — no real funds.
-contract SealedPayroll is ZamaEthereumConfig {
+contract SealedPayroll is ZamaBscConfig {
     address public immutable employer;
     euint64 private _pool;
     euint64 private _totalPaid;

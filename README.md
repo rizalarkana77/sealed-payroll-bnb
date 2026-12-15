@@ -38,8 +38,9 @@ Deploy to BSC testnet (needs tBNB):
 ```bash
 DEPLOYER_PRIVATE_KEY=0x... npx hardhat run --network bscTestnet scripts/deploy.ts
 ```
-`ZamaEthereumConfig` in `@fhevm/solidity` 0.14.9 already maps chain 97 to
-the BSC testnet coprocessor/ACL. Frontend: open `frontend/index.html`.
+`ZamaBscConfig` in `@fhevm/solidity` 0.14.9 maps chain 97 to the BSC
+testnet coprocessor/ACL (verified: `eth_estimateGas` for deployment on
+chain 97 succeeds, ~1.69M gas). Frontend: open `frontend/index.html`.
 
 ## Status / honesty
 - Contract + tests: **done, 2/2 passing** (encrypted pay, silent over-budget
