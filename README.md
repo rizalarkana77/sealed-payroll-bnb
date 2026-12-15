@@ -45,8 +45,11 @@ chain 97 succeeds, ~1.69M gas). Frontend: open `frontend/index.html`.
 ## Status / honesty
 - Contract + tests: **done, 2/2 passing** (encrypted pay, silent over-budget
   zero, auditor grant, access control).
-- BSC testnet deployment: pending tBNB faucet for the deployer (official
-  faucet requires a small mainnet BNB balance; we use testnet-only funds).
+- BSC testnet deployment: **live** at `0xcba7455ff2a8aaefbe8acd691808a3fbc364b4b9`
+  (chain 97, deploy tx `0xe73265a031a9958b14151768ce46c2d3496d5edf68893b201739b50dd1621e4d`,
+  block 148659283, employer `0x51aA7fB159723b12fE0159c7597f9228070e8A74`).
+  Live FHE demo transactions are still pending: the SDK encrypt run timed out
+  with no transaction sent (pool handle zero, paymentCount 0, verified by RPC).
 - Amounts are testnet payroll credits, not custody of real cUSDT. Roadmap:
   settle balances through ERC-7984 cUSDCMock `confidentialTransfer`, batch
   payroll runs, employee self-service decryption in the frontend via the

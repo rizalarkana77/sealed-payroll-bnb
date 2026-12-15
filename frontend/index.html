@@ -3,7 +3,7 @@
 <style>body{font-family:system-ui;max-width:760px;margin:40px auto;padding:0 20px;background:#0b0e11;color:#eaecef}h1{color:#f0b90b}.card{border:1px solid #2b3139;border-radius:12px;padding:18px;margin:14px 0}code{color:#f0b90b;word-break:break-all}input{width:100%;padding:10px;background:#161a1e;color:#fff;border:1px solid #2b3139;border-radius:8px}button{background:#f0b90b;border:0;padding:10px 16px;border-radius:8px;font-weight:700;cursor:pointer;margin-top:10px}</style>
 <h1>SealedPayroll</h1><p>Payroll where salaries, balances and the remaining budget are FHE ciphertexts (Zama Protocol, BNB Smart Chain testnet). The contract checks <code>salary &le; pool</code> on encrypted data — an over-budget payment pays exactly 0 instead of reverting, so a revert can never leak the budget.</p>
 <div class="card"><b>What stays private:</b> every amount. <b>Public:</b> addresses, timing, payment count. <b>Who can decrypt:</b> the employee (own balance), the employer, and an auditor only after an explicit grant.</div>
-<div class="card"><label>Contract address (BSC testnet, chain 97)<input id="a" placeholder="0x..."></label>
+<div class="card"><label>Contract address (BSC testnet, chain 97)<input id="a" value="0xcba7455ff2a8aaefbe8acd691808a3fbc364b4b9"></label>
 <button onclick="read()">Read public state</button><pre id="o"></pre></div>
 <div class="card"><b>Verified locally (FHEVM mock, same contract):</b><br>Fund 10,000 → pay Alice 3,000 → pay Bob 2,500 → pay Alice 9,999 (over budget, pays 0, no revert) → pool 4,500, total paid 5,500. Run <code>npm test</code>.</div>
 <script>
